@@ -1,0 +1,930 @@
+/* ===========================================
+   RESET E VARIÁVEIS CSS
+   =========================================== */
+
+*, /* Seletor universal - aplica a todos os elementos */
+*::before, /* Pseudo-elemento before */
+*::after { /* Pseudo-elemento after */
+    margin: 0; /* Remove margem padrão */
+    padding: 0; /* Remove padding padrão */
+    box-sizing: border-box; /* Inclui padding e border na largura total */
+}
+
+:root { /* Variáveis CSS no escopo raiz */
+    /* Paleta de cores principal - tema escuro sofisticado */
+    --color-bg-primary: #0d1117; /* Cor de fundo principal - preto suave */
+    --color-bg-secondary: #161b22; /* Cor de fundo secundária */
+    --color-bg-tertiary: #21262d; /* Cor de fundo terciária */
+    --color-bg-card: #1c2128; /* Cor de fundo dos cards */
+    
+    /* Cores de texto */
+    --color-text-primary: #f0f6fc; /* Texto principal - branco suave */
+    --color-text-secondary: #8b949e; /* Texto secundário - cinza */
+    --color-text-muted: #6e7681; /* Texto mais suave */
+    
+    /* Cores de destaque (accent) */
+    --color-accent: #f97316; /* Laranja vibrante como cor principal */
+    --color-accent-hover: #fb923c; /* Laranja mais claro para hover */
+    --color-accent-subtle: rgba(249, 115, 22, 0.15); /* Accent com transparência */
+    
+    /* Cores de categoria */
+    --color-tech: #3b82f6; /* Azul para tecnologia */
+    --color-science: #10b981; /* Verde para ciência */
+    --color-games: #8b5cf6; /* Roxo para games */
+    --color-market: #ef4444; /* Vermelho para mercado */
+    
+    /* Cores de UI */
+    --color-border: #30363d; /* Borda sutil */
+    --color-border-light: #484f58; /* Borda mais clara */
+    
+    /* Tipografia */
+    --font-primary: 'Segoe UI', system-ui, -apple-system, sans-serif; /* Fonte principal */
+    --font-mono: 'SF Mono', 'Fira Code', monospace; /* Fonte monospace */
+    
+    /* Espaçamentos */
+    --spacing-xs: 0.25rem; /* 4px */
+    --spacing-sm: 0.5rem; /* 8px */
+    --spacing-md: 1rem; /* 16px */
+    --spacing-lg: 1.5rem; /* 24px */
+    --spacing-xl: 2rem; /* 32px */
+    --spacing-2xl: 3rem; /* 48px */
+    
+    /* Bordas */
+    --radius-sm: 4px; /* Raio pequeno */
+    --radius-md: 8px; /* Raio médio */
+    --radius-lg: 12px; /* Raio grande */
+    --radius-xl: 16px; /* Raio extra grande */
+    
+    /* Transições */
+    --transition-fast: 150ms ease; /* Transição rápida */
+    --transition-normal: 250ms ease; /* Transição normal */
+    --transition-slow: 350ms ease; /* Transição lenta */
+    
+    /* Sombras */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3); /* Sombra pequena */
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4); /* Sombra média */
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5); /* Sombra grande */
+    --shadow-glow: 0 0 20px rgba(249, 115, 22, 0.3); /* Brilho accent */
+}
+
+html { /* Elemento html raiz */
+    scroll-behavior: smooth; /* Rolagem suave */
+    font-size: 16px; /* Tamanho base da fonte */
+}
+
+body { /* Corpo do documento */
+    font-family: var(--font-primary); /* Aplica fonte principal */
+    background-color: var(--color-bg-primary); /* Cor de fundo */
+    color: var(--color-text-primary); /* Cor do texto */
+    line-height: 1.6; /* Altura da linha */
+    min-height: 100vh; /* Altura mínima da viewport */
+    display: flex; /* Flexbox para layout */
+    flex-direction: column; /* Direção coluna */
+}
+
+/* ===========================================
+   HEADER
+   =========================================== */
+
+.site-header { /* Cabeçalho do site */
+    background: linear-gradient(180deg, var(--color-bg-secondary) 0%, var(--color-bg-primary) 100%); /* Gradiente de fundo */
+    border-bottom: 1px solid var(--color-border); /* Borda inferior */
+    position: sticky; /* Fixa no topo ao rolar */
+    top: 0; /* Posição no topo */
+    z-index: 100; /* Camada acima do conteúdo */
+    backdrop-filter: blur(10px); /* Desfoque do fundo */
+}
+
+.header-container { /* Container do header */
+    max-width: 1400px; /* Largura máxima */
+    margin: 0 auto; /* Centraliza */
+    padding: var(--spacing-md) var(--spacing-lg); /* Espaçamento interno */
+    display: flex; /* Flexbox */
+    justify-content: space-between; /* Espaça os elementos */
+    align-items: center; /* Alinha verticalmente */
+    gap: var(--spacing-lg); /* Espaço entre elementos */
+}
+
+.logo { /* Estilo do logo */
+    font-size: 1.75rem; /* Tamanho da fonte */
+    font-weight: 700; /* Peso da fonte - negrito */
+    color: var(--color-text-primary); /* Cor do texto */
+    display: flex; /* Flexbox para alinhar ícone e texto */
+    align-items: center; /* Alinha verticalmente */
+    gap: var(--spacing-sm); /* Espaço entre ícone e texto */
+    letter-spacing: -0.5px; /* Espaçamento entre letras */
+    transition: color var(--transition-fast); /* Transição suave */
+}
+
+.logo:hover { /* Estado hover do logo */
+    color: var(--color-accent); /* Cor accent no hover */
+}
+
+.logo-icon { /* Ícone do logo */
+    color: var(--color-accent); /* Cor do ícone */
+    font-size: 1.5rem; /* Tamanho do ícone */
+}
+
+.header-search { /* Área de busca */
+    display: flex; /* Flexbox */
+    align-items: center; /* Alinha verticalmente */
+    gap: var(--spacing-xs); /* Espaço entre input e botão */
+    background: var(--color-bg-tertiary); /* Fundo do container */
+    border-radius: var(--radius-lg); /* Bordas arredondadas */
+    padding: var(--spacing-xs); /* Espaçamento interno */
+    border: 1px solid var(--color-border); /* Borda */
+    transition: border-color var(--transition-fast); /* Transição da borda */
+}
+
+.header-search:focus-within { /* Quando elemento interno tem foco */
+    border-color: var(--color-accent); /* Borda com cor accent */
+    box-shadow: var(--shadow-glow); /* Sombra de brilho */
+}
+
+.search-input { /* Campo de entrada de busca */
+    background: transparent; /* Fundo transparente */
+    border: none; /* Remove borda */
+    color: var(--color-text-primary); /* Cor do texto */
+    padding: var(--spacing-sm) var(--spacing-md); /* Espaçamento interno */
+    font-size: 0.95rem; /* Tamanho da fonte */
+    width: 280px; /* Largura fixa */
+    outline: none; /* Remove outline padrão */
+}
+
+.search-input::placeholder { /* Placeholder do input */
+    color: var(--color-text-muted); /* Cor do placeholder */
+}
+
+.search-btn { /* Botão de busca */
+    background: var(--color-accent); /* Fundo accent */
+    border: none; /* Remove borda */
+    border-radius: var(--radius-md); /* Bordas arredondadas */
+    padding: var(--spacing-sm); /* Espaçamento interno */
+    cursor: pointer; /* Cursor de ponteiro */
+    color: white; /* Cor do ícone */
+    display: flex; /* Flexbox */
+    align-items: center; /* Alinha verticalmente */
+    justify-content: center; /* Alinha horizontalmente */
+    transition: background var(--transition-fast), transform var(--transition-fast); /* Transições */
+}
+
+.search-btn:hover { /* Estado hover do botão */
+    background: var(--color-accent-hover); /* Cor mais clara */
+    transform: scale(1.05); /* Aumenta levemente */
+}
+
+.search-btn:active { /* Estado ativo (clicado) */
+    transform: scale(0.95); /* Diminui levemente */
+}
+
+/* ===========================================
+   NAVIGATION
+   =========================================== */
+
+.main-nav { /* Navegação principal */
+    background: var(--color-bg-secondary); /* Cor de fundo */
+    border-bottom: 1px solid var(--color-border); /* Borda inferior */
+}
+
+.nav-container { /* Container da navegação */
+    max-width: 1400px; /* Largura máxima */
+    margin: 0 auto; /* Centraliza */
+    padding: 0 var(--spacing-lg); /* Espaçamento lateral */
+}
+
+.nav-list { /* Lista de navegação */
+    display: flex; /* Flexbox */
+    list-style: none; /* Remove marcadores */
+    gap: var(--spacing-xs); /* Espaço entre itens */
+    overflow-x: auto; /* Rolagem horizontal se necessário */
+    scrollbar-width: none; /* Remove scrollbar Firefox */
+}
+
+.nav-list::-webkit-scrollbar { /* Remove scrollbar Chrome */
+    display: none;
+}
+
+.nav-link { /* Links de navegação */
+    display: block; /* Exibição em bloco */
+    padding: var(--spacing-md) var(--spacing-lg); /* Espaçamento interno */
+    color: var(--color-text-secondary); /* Cor do texto */
+    text-decoration: none; /* Remove sublinhado */
+    font-weight: 500; /* Peso da fonte */
+    font-size: 0.95rem; /* Tamanho da fonte */
+    border-bottom: 2px solid transparent; /* Borda inferior invisível */
+    white-space: nowrap; /* Impede quebra de linha */
+    transition: color var(--transition-fast), border-color var(--transition-fast); /* Transições */
+}
+
+.nav-link:hover { /* Estado hover */
+    color: var(--color-text-primary); /* Cor mais clara */
+    background: var(--color-bg-tertiary); /* Fundo sutil */
+}
+
+.nav-link.active { /* Link ativo */
+    color: var(--color-accent); /* Cor accent */
+    border-bottom-color: var(--color-accent); /* Borda inferior accent */
+}
+
+/* ===========================================
+   CONTENT WRAPPER - MAIN + ASIDE
+   =========================================== */
+
+.content-wrapper { /* Wrapper para main e aside */
+    max-width: 1400px; /* Largura máxima */
+    width: 100%; /* Largura total */
+    margin: 0 auto; /* Centraliza */
+    padding: var(--spacing-xl) var(--spacing-lg); /* Espaçamento */
+    display: grid; /* CSS Grid */
+    grid-template-columns: 1fr 340px; /* Colunas: main e aside */
+    gap: var(--spacing-xl); /* Espaço entre colunas */
+    flex: 1; /* Ocupa espaço disponível */
+}
+
+/* ===========================================
+   MAIN CONTENT
+   =========================================== */
+
+.main-content { /* Conteúdo principal */
+    min-width: 0; /* Evita overflow do grid */
+}
+
+.section-title { /* Título das seções */
+    display: flex; /* Flexbox */
+    align-items: center; /* Alinha verticalmente */
+    gap: var(--spacing-sm); /* Espaço entre elementos */
+    font-size: 1.35rem; /* Tamanho da fonte */
+    font-weight: 600; /* Peso da fonte */
+    margin-bottom: var(--spacing-lg); /* Margem inferior */
+    color: var(--color-text-primary); /* Cor do texto */
+}
+
+.title-marker { /* Marcador decorativo */
+    width: 4px; /* Largura */
+    height: 24px; /* Altura */
+    background: var(--color-accent); /* Cor accent */
+    border-radius: 2px; /* Bordas arredondadas */
+}
+
+/* ===========================================
+   FEATURED ARTICLE
+   =========================================== */
+
+.featured-section { /* Seção de destaque */
+    margin-bottom: var(--spacing-2xl); /* Margem inferior */
+}
+
+.featured-article { /* Artigo em destaque */
+    background: var(--color-bg-card); /* Cor de fundo */
+    border-radius: var(--radius-xl); /* Bordas arredondadas */
+    overflow: hidden; /* Esconde overflow */
+    border: 1px solid var(--color-border); /* Borda */
+    display: grid; /* CSS Grid */
+    grid-template-columns: 1fr 1fr; /* Duas colunas iguais */
+    transition: border-color var(--transition-normal), box-shadow var(--transition-normal); /* Transições */
+}
+
+.featured-article:hover { /* Estado hover */
+    border-color: var(--color-border-light); /* Borda mais clara */
+    box-shadow: var(--shadow-md); /* Sombra */
+}
+
+.featured-image-wrapper { /* Container da imagem */
+    position: relative; /* Posição relativa */
+    overflow: hidden; /* Esconde overflow */
+}
+
+.featured-image { /* Imagem em destaque */
+    width: 100%; /* Largura total */
+    height: 100%; /* Altura total */
+    min-height: 320px; /* Altura mínima */
+    object-fit: cover; /* Cobre o container */
+    transition: transform var(--transition-slow); /* Transição suave */
+}
+
+.featured-article:hover .featured-image { /* Imagem no hover do artigo */
+    transform: scale(1.03); /* Aumenta levemente */
+}
+
+.featured-content { /* Conteúdo do artigo */
+    padding: var(--spacing-xl); /* Espaçamento interno */
+    display: flex; /* Flexbox */
+    flex-direction: column; /* Direção coluna */
+    justify-content: center; /* Centraliza verticalmente */
+}
+
+.article-category { /* Badge de categoria */
+    display: inline-block; /* Exibição inline-block */
+    padding: var(--spacing-xs) var(--spacing-sm); /* Espaçamento */
+    font-size: 0.75rem; /* Tamanho da fonte */
+    font-weight: 600; /* Peso da fonte */
+    text-transform: uppercase; /* Maiúsculas */
+    letter-spacing: 0.5px; /* Espaçamento entre letras */
+    border-radius: var(--radius-sm); /* Bordas arredondadas */
+    width: fit-content; /* Largura do conteúdo */
+    margin-bottom: var(--spacing-md); /* Margem inferior */
+    background: var(--color-accent-subtle); /* Fundo sutil */
+    color: var(--color-accent); /* Cor do texto */
+}
+
+.article-category[data-category="tecnologia"] { /* Categoria tecnologia */
+    background: rgba(59, 130, 246, 0.15); /* Fundo azul sutil */
+    color: var(--color-tech); /* Cor azul */
+}
+
+.article-category[data-category="ciencia"] { /* Categoria ciência */
+    background: rgba(16, 185, 129, 0.15); /* Fundo verde sutil */
+    color: var(--color-science); /* Cor verde */
+}
+
+.article-category[data-category="games"] { /* Categoria games */
+    background: rgba(139, 92, 246, 0.15); /* Fundo roxo sutil */
+    color: var(--color-games); /* Cor roxa */
+}
+
+.article-category[data-category="mercado"] { /* Categoria mercado */
+    background: rgba(239, 68, 68, 0.15); /* Fundo vermelho sutil */
+    color: var(--color-market); /* Cor vermelha */
+}
+
+.featured-title { /* Título do artigo em destaque */
+    font-size: 1.5rem; /* Tamanho da fonte */
+    font-weight: 700; /* Peso da fonte */
+    line-height: 1.3; /* Altura da linha */
+    margin-bottom: var(--spacing-md); /* Margem inferior */
+    color: var(--color-text-primary); /* Cor do texto */
+}
+
+.featured-excerpt { /* Resumo do artigo */
+    color: var(--color-text-secondary); /* Cor do texto */
+    font-size: 0.95rem; /* Tamanho da fonte */
+    line-height: 1.7; /* Altura da linha */
+    margin-bottom: var(--spacing-lg); /* Margem inferior */
+}
+
+.article-meta { /* Metadados do artigo */
+    display: flex; /* Flexbox */
+    flex-wrap: wrap; /* Permite quebra de linha */
+    gap: var(--spacing-md); /* Espaço entre itens */
+    font-size: 0.85rem; /* Tamanho da fonte */
+    color: var(--color-text-muted); /* Cor do texto */
+    margin-bottom: var(--spacing-lg); /* Margem inferior */
+}
+
+.meta-author { /* Autor */
+    color: var(--color-text-secondary); /* Cor mais forte */
+    font-weight: 500; /* Peso da fonte */
+}
+
+.meta-date::before, /* Separador antes da data */
+.meta-reading::before { /* Separador antes do tempo */
+    content: "•"; /* Caractere separador */
+    margin-right: var(--spacing-md); /* Margem à direita */
+}
+
+.read-more-btn { /* Botão de ler mais */
+    background: var(--color-accent); /* Cor accent */
+    color: white; /* Cor do texto */
+    border: none; /* Remove borda */
+    padding: var(--spacing-sm) var(--spacing-lg); /* Espaçamento interno */
+    border-radius: var(--radius-md); /* Bordas arredondadas */
+    font-size: 0.9rem; /* Tamanho da fonte */
+    font-weight: 600; /* Peso da fonte */
+    cursor: pointer; /* Cursor de ponteiro */
+    width: fit-content; /* Largura do conteúdo */
+    transition: background var(--transition-fast), transform var(--transition-fast); /* Transições */
+}
+
+.read-more-btn:hover { /* Estado hover */
+    background: var(--color-accent-hover); /* Cor mais clara */
+    transform: translateY(-2px); /* Move para cima */
+}
+
+.read-more-btn:active { /* Estado ativo */
+    transform: translateY(0); /* Volta à posição original */
+}
+
+/* ===========================================
+   NEWS GRID
+   =========================================== */
+
+.news-grid { /* Grid de notícias */
+    display: grid; /* CSS Grid */
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Colunas responsivas */
+    gap: var(--spacing-lg); /* Espaço entre cards */
+}
+
+.news-card { /* Card de notícia */
+    background: var(--color-bg-card); /* Cor de fundo */
+    border-radius: var(--radius-lg); /* Bordas arredondadas */
+    overflow: hidden; /* Esconde overflow */
+    border: 1px solid var(--color-border); /* Borda */
+    transition: transform var(--transition-normal), border-color var(--transition-normal), box-shadow var(--transition-normal); /* Transições */
+    cursor: pointer; /* Cursor de ponteiro */
+}
+
+.news-card:hover { /* Estado hover */
+    transform: translateY(-4px); /* Move para cima */
+    border-color: var(--color-border-light); /* Borda mais clara */
+    box-shadow: var(--shadow-md); /* Sombra */
+}
+
+.news-card-image { /* Imagem do card */
+    width: 100%; /* Largura total */
+    height: 180px; /* Altura fixa */
+    object-fit: cover; /* Cobre o container */
+    transition: transform var(--transition-slow); /* Transição suave */
+}
+
+.news-card:hover .news-card-image { /* Imagem no hover */
+    transform: scale(1.05); /* Aumenta levemente */
+}
+
+.news-card-content { /* Conteúdo do card */
+    padding: var(--spacing-lg); /* Espaçamento interno */
+}
+
+.news-card-title { /* Título do card */
+    font-size: 1.1rem; /* Tamanho da fonte */
+    font-weight: 600; /* Peso da fonte */
+    line-height: 1.4; /* Altura da linha */
+    margin-bottom: var(--spacing-sm); /* Margem inferior */
+    color: var(--color-text-primary); /* Cor do texto */
+    display: -webkit-box; /* Para truncar texto */
+    -webkit-line-clamp: 2; /* Máximo de linhas */
+    -webkit-box-orient: vertical; /* Orientação */
+    overflow: hidden; /* Esconde overflow */
+}
+
+.news-card-excerpt { /* Resumo do card */
+    font-size: 0.9rem; /* Tamanho da fonte */
+    color: var(--color-text-secondary); /* Cor do texto */
+    line-height: 1.6; /* Altura da linha */
+    margin-bottom: var(--spacing-md); /* Margem inferior */
+    display: -webkit-box; /* Para truncar texto */
+    -webkit-line-clamp: 3; /* Máximo de linhas */
+    -webkit-box-orient: vertical; /* Orientação */
+    overflow: hidden; /* Esconde overflow */
+}
+
+.news-card-meta { /* Metadados do card */
+    display: flex; /* Flexbox */
+    justify-content: space-between; /* Espaça os elementos */
+    align-items: center; /* Alinha verticalmente */
+    font-size: 0.8rem; /* Tamanho da fonte */
+    color: var(--color-text-muted); /* Cor do texto */
+}
+
+/* ===========================================
+   SIDEBAR
+   =========================================== */
+
+.sidebar { /* Barra lateral */
+    display: flex; /* Flexbox */
+    flex-direction: column; /* Direção coluna */
+    gap: var(--spacing-lg); /* Espaço entre seções */
+}
+
+.sidebar-section { /* Seção da sidebar */
+    background: var(--color-bg-card); /* Cor de fundo */
+    border-radius: var(--radius-lg); /* Bordas arredondadas */
+    padding: var(--spacing-lg); /* Espaçamento interno */
+    border: 1px solid var(--color-border); /* Borda */
+}
+
+.sidebar-title { /* Título da seção */
+    font-size: 1rem; /* Tamanho da fonte */
+    font-weight: 600; /* Peso da fonte */
+    margin-bottom: var(--spacing-md); /* Margem inferior */
+    padding-bottom: var(--spacing-sm); /* Padding inferior */
+    border-bottom: 1px solid var(--color-border); /* Borda inferior */
+    color: var(--color-text-primary); /* Cor do texto */
+}
+
+.trending-list { /* Lista de trending */
+    list-style: none; /* Remove marcadores */
+}
+
+.trending-item { /* Item de trending */
+    padding: var(--spacing-md) 0; /* Espaçamento vertical */
+    border-bottom: 1px solid var(--color-border); /* Borda inferior */
+    transition: background var(--transition-fast); /* Transição */
+}
+
+.trending-item:last-child { /* Último item */
+    border-bottom: none; /* Remove borda */
+    padding-bottom: 0; /* Remove padding */
+}
+
+.trending-item:first-child { /* Primeiro item */
+    padding-top: 0; /* Remove padding */
+}
+
+.trending-number { /* Número do trending */
+    display: inline-block; /* Inline-block */
+    width: 24px; /* Largura */
+    height: 24px; /* Altura */
+    line-height: 24px; /* Altura da linha */
+    text-align: center; /* Centraliza texto */
+    background: var(--color-accent-subtle); /* Fundo sutil */
+    color: var(--color-accent); /* Cor accent */
+    font-size: 0.75rem; /* Tamanho da fonte */
+    font-weight: 700; /* Peso da fonte */
+    border-radius: var(--radius-sm); /* Bordas arredondadas */
+    margin-right: var(--spacing-sm); /* Margem direita */
+}
+
+.trending-text { /* Texto do trending */
+    font-size: 0.9rem; /* Tamanho da fonte */
+    color: var(--color-text-secondary); /* Cor do texto */
+    cursor: pointer; /* Cursor de ponteiro */
+    transition: color var(--transition-fast); /* Transição */
+}
+
+.trending-text:hover { /* Estado hover */
+    color: var(--color-accent); /* Cor accent */
+}
+
+.category-list { /* Lista de categorias */
+    list-style: none; /* Remove marcadores */
+    display: flex; /* Flexbox */
+    flex-wrap: wrap; /* Permite quebra de linha */
+    gap: var(--spacing-sm); /* Espaço entre itens */
+}
+
+.category-tag { /* Tag de categoria */
+    display: inline-block; /* Inline-block */
+    padding: var(--spacing-xs) var(--spacing-md); /* Espaçamento */
+    background: var(--color-bg-tertiary); /* Fundo */
+    color: var(--color-text-secondary); /* Cor do texto */
+    font-size: 0.85rem; /* Tamanho da fonte */
+    border-radius: var(--radius-md); /* Bordas arredondadas */
+    cursor: pointer; /* Cursor de ponteiro */
+    transition: background var(--transition-fast), color var(--transition-fast); /* Transições */
+}
+
+.category-tag:hover { /* Estado hover */
+    background: var(--color-accent); /* Fundo accent */
+    color: white; /* Texto branco */
+}
+
+.category-tag.active { /* Tag ativa */
+    background: var(--color-accent); /* Fundo accent */
+    color: white; /* Texto branco */
+}
+
+/* Newsletter */
+.newsletter-section { /* Seção de newsletter */
+    background: linear-gradient(135deg, var(--color-bg-tertiary) 0%, var(--color-bg-card) 100%); /* Gradiente */
+}
+
+.newsletter-text { /* Texto da newsletter */
+    font-size: 0.9rem; /* Tamanho da fonte */
+    color: var(--color-text-secondary); /* Cor do texto */
+    margin-bottom: var(--spacing-md); /* Margem inferior */
+}
+
+.newsletter-form { /* Formulário de newsletter */
+    display: flex; /* Flexbox */
+    flex-direction: column; /* Direção coluna */
+    gap: var(--spacing-sm); /* Espaço entre elementos */
+}
+
+.newsletter-input { /* Campo de e-mail */
+    background: var(--color-bg-primary); /* Fundo */
+    border: 1px solid var(--color-border); /* Borda */
+    border-radius: var(--radius-md); /* Bordas arredondadas */
+    padding: var(--spacing-sm) var(--spacing-md); /* Espaçamento */
+    color: var(--color-text-primary); /* Cor do texto */
+    font-size: 0.9rem; /* Tamanho da fonte */
+    transition: border-color var(--transition-fast); /* Transição */
+}
+
+.newsletter-input:focus { /* Estado de foco */
+    outline: none; /* Remove outline */
+    border-color: var(--color-accent); /* Borda accent */
+}
+
+.newsletter-btn { /* Botão de inscrição */
+    background: var(--color-accent); /* Fundo accent */
+    color: white; /* Texto branco */
+    border: none; /* Remove borda */
+    border-radius: var(--radius-md); /* Bordas arredondadas */
+    padding: var(--spacing-sm) var(--spacing-md); /* Espaçamento */
+    font-size: 0.9rem; /* Tamanho da fonte */
+    font-weight: 600; /* Peso da fonte */
+    cursor: pointer; /* Cursor de ponteiro */
+    transition: background var(--transition-fast); /* Transição */
+}
+
+.newsletter-btn:hover { /* Estado hover */
+    background: var(--color-accent-hover); /* Cor mais clara */
+}
+
+.newsletter-message { /* Mensagem de feedback */
+    font-size: 0.85rem; /* Tamanho da fonte */
+    margin-top: var(--spacing-sm); /* Margem superior */
+    min-height: 1.2rem; /* Altura mínima */
+}
+
+.newsletter-message.success { /* Mensagem de sucesso */
+    color: var(--color-science); /* Cor verde */
+}
+
+.newsletter-message.error { /* Mensagem de erro */
+    color: var(--color-market); /* Cor vermelha */
+}
+
+/* ===========================================
+   FOOTER
+   =========================================== */
+
+.site-footer { /* Rodapé do site */
+    background: var(--color-bg-secondary); /* Cor de fundo */
+    border-top: 1px solid var(--color-border); /* Borda superior */
+    margin-top: auto; /* Empurra para o final */
+}
+
+.footer-container { /* Container do footer */
+    max-width: 1400px; /* Largura máxima */
+    margin: 0 auto; /* Centraliza */
+    padding: var(--spacing-2xl) var(--spacing-lg) var(--spacing-lg); /* Espaçamento */
+}
+
+.footer-grid { /* Grid do footer */
+    display: grid; /* CSS Grid */
+    grid-template-columns: 2fr 1fr 1fr; /* Três colunas */
+    gap: var(--spacing-xl); /* Espaço entre colunas */
+    margin-bottom: var(--spacing-xl); /* Margem inferior */
+}
+
+.footer-title { /* Título da coluna */
+    font-size: 1rem; /* Tamanho da fonte */
+    font-weight: 600; /* Peso da fonte */
+    margin-bottom: var(--spacing-md); /* Margem inferior */
+    color: var(--color-text-primary); /* Cor do texto */
+}
+
+.footer-description { /* Descrição do footer */
+    font-size: 0.9rem; /* Tamanho da fonte */
+    color: var(--color-text-secondary); /* Cor do texto */
+    line-height: 1.7; /* Altura da linha */
+}
+
+.footer-links { /* Lista de links */
+    list-style: none; /* Remove marcadores */
+}
+
+.footer-links li { /* Item da lista */
+    margin-bottom: var(--spacing-sm); /* Margem inferior */
+}
+
+.footer-links a { /* Links do footer */
+    color: var(--color-text-secondary); /* Cor do texto */
+    text-decoration: none; /* Remove sublinhado */
+    font-size: 0.9rem; /* Tamanho da fonte */
+    transition: color var(--transition-fast); /* Transição */
+}
+
+.footer-links a:hover { /* Estado hover */
+    color: var(--color-accent); /* Cor accent */
+}
+
+.social-links { /* Container de redes sociais */
+    display: flex; /* Flexbox */
+    gap: var(--spacing-sm); /* Espaço entre ícones */
+}
+
+.social-link { /* Link de rede social */
+    display: flex; /* Flexbox */
+    align-items: center; /* Alinha verticalmente */
+    justify-content: center; /* Alinha horizontalmente */
+    width: 40px; /* Largura */
+    height: 40px; /* Altura */
+    background: var(--color-bg-tertiary); /* Fundo */
+    border-radius: var(--radius-md); /* Bordas arredondadas */
+    color: var(--color-text-secondary); /* Cor do ícone */
+    transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast); /* Transições */
+}
+
+.social-link:hover { /* Estado hover */
+    background: var(--color-accent); /* Fundo accent */
+    color: white; /* Ícone branco */
+    transform: translateY(-2px); /* Move para cima */
+}
+
+.footer-bottom { /* Parte inferior do footer */
+    display: flex; /* Flexbox */
+    justify-content: space-between; /* Espaça os elementos */
+    align-items: center; /* Alinha verticalmente */
+    padding-top: var(--spacing-lg); /* Padding superior */
+    border-top: 1px solid var(--color-border); /* Borda superior */
+}
+
+.copyright { /* Texto de copyright */
+    font-size: 0.85rem; /* Tamanho da fonte */
+    color: var(--color-text-muted); /* Cor do texto */
+}
+
+.footer-date { /* Data no footer */
+    font-size: 0.85rem; /* Tamanho da fonte */
+    color: var(--color-text-muted); /* Cor do texto */
+}
+
+/* ===========================================
+   MODAL
+   =========================================== */
+
+.modal { /* Modal */
+    display: none; /* Oculto por padrão */
+    position: fixed; /* Posição fixa */
+    top: 0; /* Topo */
+    left: 0; /* Esquerda */
+    width: 100%; /* Largura total */
+    height: 100%; /* Altura total */
+    background: rgba(0, 0, 0, 0.8); /* Fundo escuro com transparência */
+    z-index: 1000; /* Camada alta */
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center; /* Centraliza verticalmente */
+    padding: var(--spacing-lg); /* Espaçamento */
+    opacity: 0; /* Opacidade zero */
+    transition: opacity var(--transition-normal); /* Transição */
+}
+
+.modal.active { /* Modal ativo */
+    display: flex; /* Exibe como flex */
+    opacity: 1; /* Opacidade total */
+}
+
+.modal-content { /* Conteúdo do modal */
+    background: var(--color-bg-card); /* Cor de fundo */
+    border-radius: var(--radius-xl); /* Bordas arredondadas */
+    max-width: 700px; /* Largura máxima */
+    width: 100%; /* Largura total */
+    max-height: 85vh; /* Altura máxima */
+    overflow-y: auto; /* Rolagem vertical */
+    position: relative; /* Posição relativa */
+    border: 1px solid var(--color-border); /* Borda */
+    transform: scale(0.9); /* Escala inicial */
+    transition: transform var(--transition-normal); /* Transição */
+}
+
+.modal.active .modal-content { /* Conteúdo quando modal ativo */
+    transform: scale(1); /* Escala normal */
+}
+
+.modal-close { /* Botão de fechar */
+    position: absolute; /* Posição absoluta */
+    top: var(--spacing-md); /* Distância do topo */
+    right: var(--spacing-md); /* Distância da direita */
+    background: var(--color-bg-tertiary); /* Fundo */
+    border: none; /* Remove borda */
+    width: 36px; /* Largura */
+    height: 36px; /* Altura */
+    border-radius: 50%; /* Círculo */
+    font-size: 1.5rem; /* Tamanho da fonte */
+    color: var(--color-text-secondary); /* Cor do texto */
+    cursor: pointer; /* Cursor de ponteiro */
+    display: flex; /* Flexbox */
+    align-items: center; /* Alinha verticalmente */
+    justify-content: center; /* Alinha horizontalmente */
+    transition: background var(--transition-fast), color var(--transition-fast); /* Transições */
+    z-index: 10; /* Camada acima */
+}
+
+.modal-close:hover { /* Estado hover */
+    background: var(--color-accent); /* Fundo accent */
+    color: white; /* Texto branco */
+}
+
+.modal-body { /* Corpo do modal */
+    padding: var(--spacing-xl); /* Espaçamento */
+}
+
+.modal-image { /* Imagem do modal */
+    width: 100%; /* Largura total */
+    height: 300px; /* Altura fixa */
+    object-fit: cover; /* Cobre o container */
+    border-radius: var(--radius-lg); /* Bordas arredondadas */
+    margin-bottom: var(--spacing-lg); /* Margem inferior */
+}
+
+.modal-title { /* Título do modal */
+    font-size: 1.5rem; /* Tamanho da fonte */
+    font-weight: 700; /* Peso da fonte */
+    margin-bottom: var(--spacing-md); /* Margem inferior */
+    color: var(--color-text-primary); /* Cor do texto */
+}
+
+.modal-meta { /* Metadados do modal */
+    display: flex; /* Flexbox */
+    gap: var(--spacing-md); /* Espaço entre itens */
+    font-size: 0.9rem; /* Tamanho da fonte */
+    color: var(--color-text-muted); /* Cor do texto */
+    margin-bottom: var(--spacing-lg); /* Margem inferior */
+}
+
+.modal-content-text { /* Texto do conteúdo */
+    font-size: 1rem; /* Tamanho da fonte */
+    line-height: 1.8; /* Altura da linha */
+    color: var(--color-text-secondary); /* Cor do texto */
+}
+
+.modal-content-text p { /* Parágrafos */
+    margin-bottom: var(--spacing-md); /* Margem inferior */
+}
+
+/* ===========================================
+   ANIMAÇÕES
+   =========================================== */
+
+@keyframes fadeIn { /* Animação de fade in */
+    from {
+        opacity: 0; /* Opacidade zero */
+        transform: translateY(20px); /* Move para baixo */
+    }
+    to {
+        opacity: 1; /* Opacidade total */
+        transform: translateY(0); /* Posição original */
+    }
+}
+
+.animate-in { /* Classe para animar elementos */
+    animation: fadeIn 0.5s ease forwards; /* Aplica animação */
+}
+
+/* ===========================================
+   RESPONSIVIDADE
+   =========================================== */
+
+@media (max-width: 1024px) { /* Tablets e telas menores */
+    .content-wrapper {
+        grid-template-columns: 1fr; /* Uma coluna */
+    }
+    
+    .sidebar {
+        display: grid; /* Grid na sidebar */
+        grid-template-columns: repeat(2, 1fr); /* Duas colunas */
+    }
+    
+    .newsletter-section {
+        grid-column: span 2; /* Ocupa duas colunas */
+    }
+}
+
+@media (max-width: 768px) { /* Dispositivos móveis */
+    .header-container {
+        flex-direction: column; /* Direção coluna */
+        gap: var(--spacing-md); /* Espaço */
+    }
+    
+    .search-input {
+        width: 100%; /* Largura total */
+    }
+    
+    .header-search {
+        width: 100%; /* Largura total */
+    }
+    
+    .featured-article {
+        grid-template-columns: 1fr; /* Uma coluna */
+    }
+    
+    .featured-image {
+        min-height: 220px; /* Altura menor */
+    }
+    
+    .footer-grid {
+        grid-template-columns: 1fr; /* Uma coluna */
+        gap: var(--spacing-lg); /* Espaço */
+    }
+    
+    .footer-bottom {
+        flex-direction: column; /* Direção coluna */
+        gap: var(--spacing-sm); /* Espaço */
+        text-align: center; /* Centraliza texto */
+    }
+    
+    .sidebar {
+        grid-template-columns: 1fr; /* Uma coluna */
+    }
+    
+    .newsletter-section {
+        grid-column: span 1; /* Ocupa uma coluna */
+    }
+}
+
+@media (max-width: 480px) { /* Telas muito pequenas */
+    .nav-link {
+        padding: var(--spacing-sm) var(--spacing-md); /* Padding menor */
+        font-size: 0.85rem; /* Fonte menor */
+    }
+    
+    .news-grid {
+        grid-template-columns: 1fr; /* Uma coluna */
+    }
+    
+    .modal-body {
+        padding: var(--spacing-md); /* Padding menor */
+    }
+}

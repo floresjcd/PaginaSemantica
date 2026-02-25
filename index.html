@@ -1,0 +1,276 @@
+<!doctype html>
+<!-- Declaração do tipo de documento HTML5 -->
+<html lang="pt-BR">
+<!-- Elemento raiz com atributo de idioma português do Brasil -->
+
+<head>
+    <!-- Seção de metadados do documento -->
+    <meta charset="UTF-8" />
+    <!-- Define a codificação de caracteres como UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Configura a viewport para responsividade -->
+    <title>Portal de Notícias - TechNews</title>
+    <!-- Título da página exibido na aba do navegador -->
+
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Importa o arquivo CSS externo -->
+</head>
+
+<body>
+    <!-- Corpo principal do documento visível ao usuário -->
+
+    <header class="site-header">
+        <!-- Cabeçalho do site com classe para estilização -->
+        <div class="header-container">
+            <!-- Container para limitar a largura e centralizar conteúdo -->
+            <h1 class="logo">
+                <!-- Logo do site -->
+                <span class="logo-icon">⬡</span>
+                <!-- Ícone decorativo do logo -->
+                TechNews
+                <!-- Texto do logo -->
+            </h1>
+            <div class="header-search">
+                <!-- Área de busca -->
+                <input type="text" id="searchInput" placeholder="Buscar notícias..." class="search-input" />
+                <!-- Campo de entrada para busca -->
+                <button id="searchBtn" class="search-btn" aria-label="Buscar">
+                    <!-- Botão de busca com acessibilidade -->
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <!-- Ícone SVG de lupa -->
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <!-- Círculo da lupa -->
+                        <path d="M21 21l-4.35-4.35"></path>
+                        <!-- Linha da lupa -->
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav" role="navigation" aria-label="Navegação principal">
+        <!-- Navegação principal com atributos de acessibilidade -->
+        <div class="nav-container">
+            <!-- Container da navegação -->
+            <ul class="nav-list" id="navList">
+                <!-- Lista não ordenada de links -->
+                <li>
+                    <a href="#" class="nav-link active" data-category="todas">Todas</a>
+                </li>
+                <!-- Item de navegação ativo -->
+                <li>
+                    <a href="#" class="nav-link" data-category="tecnologia">Tecnologia</a>
+                </li>
+                <!-- Link para categoria -->
+                <li>
+                    <a href="#" class="nav-link" data-category="ciencia">Ciência</a>
+                </li>
+                <!-- Link para categoria -->
+                <li><a href="#" class="nav-link" data-category="games">Games</a></li>
+                <!-- Link para categoria -->
+                <li>
+                    <a href="#" class="nav-link" data-category="mercado">Mercado</a>
+                </li>
+                <!-- Link para categoria -->
+            </ul>
+        </div>
+    </nav>
+
+    <main class="content-wrapper">
+        <!-- Wrapper para main e aside lado a lado -->
+
+        <main class="main-content" role="main">
+            <!-- Conteúdo principal da página -->
+
+            <section class="featured-section">
+                <!-- Seção de notícias em destaque -->
+                <h2 class="section-title">
+                    <!-- Título da seção -->
+                    <span class="title-marker"></span>
+                    <!-- Marcador decorativo -->
+                    Em Destaque
+                </h2>
+                <article class="featured-article" id="featuredArticle">
+                    <!-- Artigo principal em destaque -->
+                    <figure class="featured-image-wrapper">
+                        <!-- Container da imagem -->
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=400&fit=crop"
+                            alt="Placa de circuito com componentes eletrônicos" class="featured-image" loading="lazy" />
+                        <!-- Imagem com carregamento preguiçoso -->
+                    </figure>
+                    <div class="featured-content">
+                        <!-- Conteúdo do artigo -->
+                        <span class="article-category" data-category="tecnologia">Tecnologia</span>
+                        <!-- Badge de categoria -->
+                        <h3 class="featured-title">
+                            Avanços em Computação Quântica Prometem Revolucionar a
+                            Tecnologia
+                        </h3>
+                        <!-- Título do artigo -->
+                        <p class="featured-excerpt">
+                            Pesquisadores anunciaram um marco histórico na computação
+                            quântica, alcançando estabilidade de qubits por tempo recorde.
+                            Essa descoberta pode abrir caminho para aplicações práticas em
+                            criptografia e simulação molecular.
+                        </p>
+                        <!-- Resumo do artigo -->
+                        <div class="article-meta">
+                            <!-- Metadados do artigo -->
+                            <span class="meta-author">Por Maria Silva</span>
+                            <!-- Autor -->
+                            <span class="meta-date">12 de Janeiro, 2025</span>
+                            <!-- Data -->
+                            <span class="meta-reading">5 min de leitura</span>
+                            <!-- Tempo de leitura -->
+                        </div>
+                        <button class="read-more-btn" data-id="1">Ler mais</button>
+                        <!-- Botão de ação -->
+                    </div>
+                </article>
+            </section>
+
+            <section class="news-section">
+                <!-- Seção de lista de notícias -->
+                <h2 class="section-title">
+                    <span class="title-marker"></span>
+                    Últimas Notícias
+                </h2>
+                <div class="news-grid" id="newsGrid">
+                    <!-- Grid de notícias que será populado via JavaScript -->
+                    <!-- Os artigos serão inseridos dinamicamente -->
+                </div>
+            </section>
+        </main>
+
+        <aside class="sidebar" role="complementary" aria-label="Barra lateral">
+            <!-- Conteúdo complementar/sidebar -->
+
+            <section class="sidebar-section">
+                <!-- Seção da sidebar -->
+                <h3 class="sidebar-title">Trending</h3>
+                <!-- Título da seção -->
+                <ul class="trending-list" id="trendingList">
+                    <!-- Lista de trending topics -->
+                    <!-- Será populado via JavaScript -->
+                </ul>
+            </section>
+
+            <section class="sidebar-section">
+                <!-- Seção de categorias -->
+                <h3 class="sidebar-title">Categorias</h3>
+                <ul class="category-list" id="categoryList">
+                    <!-- Lista de categorias -->
+                    <!-- Será populado via JavaScript -->
+                </ul>
+            </section>
+
+            <section class="sidebar-section newsletter-section">
+                <!-- Seção de newsletter -->
+                <h3 class="sidebar-title">Newsletter</h3>
+                <p class="newsletter-text">
+                    Receba as principais notícias no seu e-mail.
+                </p>
+                <form id="newsletterForm" class="newsletter-form">
+                    <!-- Formulário de newsletter -->
+                    <input type="email" id="emailInput" placeholder="Seu e-mail" class="newsletter-input" required
+                        aria-label="Endereço de e-mail" />
+                    <!-- Campo de e-mail -->
+                    <button type="submit" class="newsletter-btn">Inscrever</button>
+                    <!-- Botão de inscrição -->
+                </form>
+                <p id="newsletterMessage" class="newsletter-message"></p>
+                <!-- Mensagem de feedback -->
+            </section>
+        </aside>
+    </main>
+
+    <footer class="site-footer">
+        <!-- Rodapé do site -->
+        <div class="footer-container">
+            <!-- Container do footer -->
+            <div class="footer-grid">
+                <!-- Grid para organizar colunas -->
+
+                <div class="footer-column">
+                    <!-- Primeira coluna -->
+                    <h4 class="footer-title">TechNews</h4>
+                    <!-- Título da coluna -->
+                    <p class="footer-description">
+                        Seu portal de notícias sobre tecnologia, ciência e inovação.
+                        Mantenha-se atualizado com as últimas tendências do mundo digital.
+                    </p>
+                    <!-- Descrição -->
+                </div>
+
+                <div class="footer-column">
+                    <!-- Segunda coluna -->
+                    <h4 class="footer-title">Links Rápidos</h4>
+                    <ul class="footer-links">
+                        <!-- Lista de links -->
+                        <li><a href="#">Sobre nós</a></li>
+                        <li><a href="#">Contato</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <!-- Terceira coluna -->
+                    <h4 class="footer-title">Redes Sociais</h4>
+                    <div class="social-links">
+                        <!-- Links de redes sociais -->
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="YouTube">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <!-- Parte inferior do footer -->
+                <p class="copyright">
+                    &copy; 2026 TechNews. Todos os direitos reservados. Developed by Flores.
+                </p>
+                <!-- Copyright -->
+                <p class="footer-date" id="footerDate"></p>
+                <!-- Data atual via JavaScript -->
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal para leitura de notícia -->
+    <div class="modal" id="newsModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <!-- Modal acessível -->
+        <div class="modal-content">
+            <!-- Conteúdo do modal -->
+            <button class="modal-close" id="modalClose" aria-label="Fechar modal">
+                &times;
+            </button>
+            <!-- Botão de fechar -->
+            <div class="modal-body" id="modalBody">
+                <!-- Corpo do modal -->
+                <!-- Conteúdo dinâmico -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <!-- Importa o arquivo JavaScript externo -->
+</body>
+
+</html>
